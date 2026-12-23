@@ -19,7 +19,7 @@
 - [x] เพิ่ม DMARC (`p=none`) ที่ Cloudflare
 - [x] เปิด 2FA ที่ Zoho และ Cloudflare
 - [x] ทดสอบส่ง-รับอีเมล `sales@` ไป-กลับผ่านหมด (หลังโอนโดเมน)
-- [ ] ตรวจสวิตช์ Auto-renew ใน Cloudflare ว่าเป็น On
+- [x] ตรวจสวิตช์ Auto-renew ใน Cloudflare ว่าเป็น On (เปิดแล้ว)
 - [ ] รันคู่ Zoho กับ Workspace ถึงประมาณ 6 ม.ค. 2027
 
 ## ค่าใช้จ่ายที่ตรวจพบ (อ้างอิง)
