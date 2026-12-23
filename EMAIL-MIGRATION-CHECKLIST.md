@@ -62,7 +62,8 @@
 - [ ] Squarespace: ตรวจว่าไม่มีบริการค้าง ถ้าไม่ใช้ให้ปิดบัญชี (หลังช่วงรันคู่)
 - [ ] Vercel (2FA, passkey, รหัสกู้คืน)
 - [x] Railway: ไม่ใช้แล้ว และยกเลิกแล้ว (ถ้าสะดวก ตรวจ Billing ว่าเป็นแผนฟรี และลบบัญชีที่ค้าง)
-- [ ] GitHub
+- [x] GitHub บัญชี `Tophunkf9` (repo stnflow): เปิด 2FA แล้ว
+- [ ] GitHub บัญชี `Tophunk386` (อีเมลผูก sales@): ตรวจว่ายังใช้อยู่ไหม, เปิด 2FA หรือปิดบัญชีถ้าไม่ใช้
 - [ ] Make.com / n8n
 - [ ] Notion / ngrok / Postman
 
