@@ -1,7 +1,7 @@
 # เช็กลิสต์ย้ายอีเมล: Google Workspace → Zoho Mail Lite
 
 โดเมน: `stnprosupply.com` · กล่องอีเมล: `sales@stnprosupply.com`
-อัปเดตล่าสุด: 7 ธ.ค. 2026
+อัปเดตล่าสุด: 23 ธ.ค. 2026
 
 > ไฟล์นี้ไม่มีรหัสผ่านหรือคีย์ใดๆ อย่าเขียนรหัสผ่าน App Password หรือไฟล์ JSON key ลงในไฟล์นี้
 
@@ -13,7 +13,14 @@
 - [x] สลับ MX / SPF / DKIM มา Zoho ที่ Cloudflare
 - [x] ทดสอบรับ-ส่งอีเมลผ่านแล้ว
 - [x] ตั้ง Email Migration (IMAP, `imap.gmail.com`, 993/SSL) และกด Start
-- [ ] รอย้ายเสร็จ (สถานะ Completed)
+- [x] ย้ายอีเมลเสร็จ (IMAP, 20,773 ฉบับ, Zoho ใช้ 38.85 GB จาก 60 GB)
+- [x] `stnprosupply@gmail.com` ฟอร์เวิร์ดสำเนาเข้า `sales@` (Zoho) แล้ว ทดสอบผ่าน
+- [x] โอนโดเมนจาก Squarespace/Google ไป Cloudflare Registrar เสร็จ (หมดอายุ 2 มิ.ย. 2028)
+- [x] เพิ่ม DMARC (`p=none`) ที่ Cloudflare
+- [x] เปิด 2FA ที่ Zoho และ Cloudflare
+- [x] ทดสอบส่ง-รับอีเมล `sales@` ไป-กลับผ่านหมด (หลังโอนโดเมน)
+- [ ] ตรวจสวิตช์ Auto-renew ใน Cloudflare ว่าเป็น On
+- [ ] รันคู่ Zoho กับ Workspace ถึงประมาณ 6 ม.ค. 2027
 
 ## ค่าใช้จ่ายที่ตรวจพบ (อ้างอิง)
 
@@ -27,10 +34,10 @@
 
 ## ขั้นที่ 1: ระหว่างรอย้าย
 
-- [ ] เปิด 2FA ที่บัญชี Zoho และตั้งอีเมลกู้คืนเป็น `stnprosupply@gmail.com`
-- [ ] เพิ่ม DMARC ที่ Cloudflare → DNS: TXT ชื่อ `_dmarc` ค่า `v=DMARC1; p=none; rua=mailto:sales@stnprosupply.com`
+- [x] เปิด 2FA ที่บัญชี Zoho และตั้งอีเมลกู้คืนเป็น `stnprosupply@gmail.com`
+- [x] เพิ่ม DMARC ที่ Cloudflare → DNS: TXT ชื่อ `_dmarc` ค่า `v=DMARC1; p=none; rua=mailto:sales@stnprosupply.com`
 - [ ] ใน Gmail (Workspace) → Settings → Labels ติ๊ก **Show in IMAP** ให้ป้ายกำกับสำคัญ (Enquiry, invoice, PO, Quotation, Shopee/Order ฯลฯ) ถ้ายังไม่ได้ทำ
-- [ ] ตรวจสถานะที่ Zoho → Email Migration → แท็บ Users (In progress → Completed)
+- [x] ตรวจสถานะที่ Zoho → Email Migration → แท็บ Users (Completed)
 
 ## ขั้นที่ 2: ตรวจหลังย้ายเสร็จ
 
@@ -50,7 +57,7 @@
 - [ ] Signum.money
 
 **โครงสร้างพื้นฐานและบริการที่เสียเงิน**
-- [ ] Squarespace (โดเมน)
+- [ ] Squarespace (เปลี่ยนล็อกอินจาก Sign in with Google เป็นอีเมล/รหัสผ่าน + 2FA หรือปิดบัญชีถ้าไม่ใช้)
 - [ ] Vercel (2FA, passkey, รหัสกู้คืน)
 - [ ] Railway (ถ้ายังใช้อยู่ ตรวจว่ายังมี service ค้างไหม)
 - [ ] GitHub
@@ -68,12 +75,13 @@
 ## ขั้นที่ 4: ก่อนยกเลิก Workspace
 
 - [ ] ส่งออก Drive และ Calendar ด้วย Google Takeout (ถ้าใช้งาน)
-- [ ] **ย้ายโดเมนออกจากผู้ขายต่อของ Google** ไปอยู่กับ Squarespace Domains หรือผู้จดทะเบียนอื่นที่คุณควบคุมเอง (ตรวจที่ admin.google.com → Domains ว่าโดเมนอยู่กับใคร) ห้ามข้ามขั้นนี้ ไม่งั้นอาจเสียการควบคุมโดเมนและเว็บล่ม
-- [ ] ยืนยันว่า DNS ที่ Cloudflare ไม่ถูกกระทบ (A/CNAME ของ Vercel ใช้งานได้ปกติ)
+- [x] **ย้ายโดเมนออกจากผู้ขายต่อของ Google** (โอนไป Cloudflare แล้ว) ไปอยู่กับ Squarespace Domains หรือผู้จดทะเบียนอื่นที่คุณควบคุมเอง (ตรวจที่ admin.google.com → Domains ว่าโดเมนอยู่กับใคร) ห้ามข้ามขั้นนี้ ไม่งั้นอาจเสียการควบคุมโดเมนและเว็บล่ม
+- [x] ยืนยันว่า DNS ที่ Cloudflare ไม่ถูกกระทบ (A/CNAME ของ Vercel ใช้งานได้ปกติ)
 - [ ] ใช้ Zoho ควบคู่กับ Workspace อีก 1–2 สัปดาห์เพื่อกันของตกหล่น
 
 ## ขั้นที่ 5: ยกเลิกหรือลดแพ็กเกจ Workspace
 
+- [ ] ลบ `include:_spf.google.com` ออกจากเรคคอร์ด SPF หลังยกเลิก Workspace
 - [ ] ลดเป็น Business Starter ชั่วคราว (ถ้ายังลังเล) หรือยกเลิกทั้งหมด
 - [ ] เลือก Export ข้อมูลก่อนยืนยัน
 - [ ] ตรวจรอบบิลถัดไปว่าไม่มีการตัดเงินซ้ำ
@@ -94,6 +102,7 @@
 
 ## หมายเหตุความเสี่ยง
 
+- ห้ามกด Cancel domain billing หรือ Complete email setup ใน Google Admin
 - ห้ามยกเลิก Workspace ก่อนโดเมนถูกย้ายไปอยู่ในบัญชีที่คุณควบคุมเอง
 - อย่าเก็บรหัสผ่านหรือคีย์ในเอกสารนี้
 - ตัวเลขราคาเป็นค่าประมาณ ตรวจหน้าราคาจริงก่อนตัดสินใจ
