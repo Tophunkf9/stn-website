@@ -60,7 +60,7 @@
 - [x] Squarespace: เปลี่ยนล็อกอินจาก Sign in with Google เป็นอีเมลปกติแล้ว
 - [x] Squarespace: เปิด 2FA แล้ว
 - [ ] Squarespace: ตรวจว่าไม่มีบริการค้าง ถ้าไม่ใช้ให้ปิดบัญชี (หลังช่วงรันคู่)
-- [ ] Vercel (2FA, passkey, รหัสกู้คืน)
+- [x] Vercel: โปรเจกต์ stn-website ผูกโดเมน stnprosupply.com เว็บตอบจาก Vercel ปกติ แผน Hobby (ฟรี) โดเมนจดที่ Cloudflare จึงไม่ต้องย้ายอะไร (ตามที่ผู้ใช้สั่งติ๊ก; 2FA/passkey และอีเมลบัญชีผู้ใช้ตรวจเอง)
 - [x] Railway: ไม่ใช้แล้ว และยกเลิกแล้ว (ถ้าสะดวก ตรวจ Billing ว่าเป็นแผนฟรี และลบบัญชีที่ค้าง)
 - [x] GitHub บัญชี `Tophunkf9` (repo stnflow): เปิด 2FA แล้ว
 - [ ] GitHub บัญชี `Tophunk386` (อีเมลผูก sales@): ตรวจว่ายังใช้อยู่ไหม, เปิด 2FA หรือปิดบัญชีถ้าไม่ใช้
